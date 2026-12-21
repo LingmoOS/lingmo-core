@@ -211,6 +211,8 @@ VariantMap GlobalMenu::properties(const Entry& entry) const
         result["enabled"] = Variant(false);
     if (!entry.children.empty())
         result["children-display"] = Variant(std::string("submenu"));
+    if (!entry.shortcut.empty())
+        result["shortcut"] = Variant(std::vector<std::vector<std::string>>{{entry.shortcut}});
     return result;
 }
 

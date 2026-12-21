@@ -23,6 +23,10 @@ The CLI accepts paths relative to `/etc`; `edit` uses `VISUAL`, then `EDITOR`,
 then `vi`. `replace` accepts a file path or `-` to read replacement bytes from
 standard input.
 
+The Registry window binds `Ctrl+S` to save, `Ctrl+R` to refresh, `Ctrl+Q` to
+quit and `F1` for About; the global and in-window menus show the same
+shortcuts.
+
 To build its focused tests, configure Core with `-DBUILD_TESTING=ON` and run
 `ctest --output-on-failure -R 'lingmo-registry|translations'` in the build
 tree.

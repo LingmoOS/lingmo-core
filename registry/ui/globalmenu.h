@@ -22,6 +22,7 @@ public:
     {
         std::string label;
         std::function<void()> action;
+        std::string shortcut;
         std::vector<Entry> children;
         bool separator = false;
         bool enabled = true;

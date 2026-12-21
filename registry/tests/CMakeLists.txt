@@ -42,3 +42,16 @@ target_link_libraries(lingmo-registry-service-tests PRIVATE Lingmo::SDKBase PkgC
 set_target_properties(lingmo-registry-service-tests PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
 add_test(NAME lingmo-registry-service-tests
          COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:lingmo-registry-service-tests>)
+
+add_executable(lingmo-registry-global-menu-tests
+    globalmenu_test.cpp
+    ../ui/globalmenu.cpp
+    ../ui/globalmenu.h
+)
+target_include_directories(lingmo-registry-global-menu-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../ui)
+target_link_libraries(lingmo-registry-global-menu-tests PRIVATE Lingmo::SDK)
+set_target_properties(lingmo-registry-global-menu-tests PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
+add_test(NAME lingmo-registry-global-menu-tests
+         COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:lingmo-registry-global-menu-tests>)
+set_tests_properties(lingmo-registry-global-menu-tests PROPERTIES
+                     PASS_REGULAR_EXPRESSION "Registry global menu integration passed")

@@ -10,6 +10,8 @@
 #include "ui/application.h"
 #include "ui/button.h"
 #include "ui/cell_layout.h"
+#include "ui/event.h"
+#include "ui/keys.h"
 #include "ui/label.h"
 #include "ui/list_view.h"
 #include "ui/painter.h"
@@ -458,6 +460,11 @@ private:
             if (!reply.read(contents, resolvedPath)) {
                 const std::string detail = reply.isError() ? reply.error().message
                                                            : tr("The Registry service returned invalid file data.");
+                m_selectedPath.clear();
+                m_resolvedTarget.clear();
+                m_path->setText({});
+                m_resolvedPath->setText({});
+                m_format->setText({});
                 setStatus(tr("Could not read /etc/") + path + ": " + detail);
                 updateControls();
                 return;
@@ -741,6 +748,11 @@ RegistryWindow::RegistryWindow()
         m_view->retranslate();
         updateMenus();
     });
+
+    m_window.addShortcut(ControlModifier, key::letter('s'), [this] { m_view->save(); });
+    m_window.addShortcut(ControlModifier, key::letter('r'), [this] { m_view->refreshFiles(); });
+    m_window.addShortcut(ControlModifier, key::letter('q'), [] { Application::instance()->quit(); });
+    m_window.addShortcut(NoModifier, key::F1, [this] { showAbout(); });
 }
 
 RegistryWindow::~RegistryWindow() = default;
@@ -752,30 +764,32 @@ void RegistryWindow::show()
 
 std::vector<GlobalMenu::Entry> RegistryWindow::menuEntries()
 {
-    auto item = [](std::string label, std::function<void()> action, bool enabled = true) {
+    auto item = [](std::string label, std::function<void()> action, bool enabled = true,
+                   std::string shortcut = {}) {
         GlobalMenu::Entry entry;
         entry.label = std::move(label);
         entry.action = std::move(action);
         entry.enabled = enabled;
+        entry.shortcut = std::move(shortcut);
         return entry;
     };
 
     GlobalMenu::Entry file;
     file.label = tr("File");
     file.children = {
-        item(tr("Refresh"), [this] { m_view->refreshFiles(); }),
-        item(tr("Quit"), [] { Application::instance()->quit(); }),
+        item(tr("Refresh"), [this] { m_view->refreshFiles(); }, true, "Ctrl+R"),
+        item(tr("Quit"), [] { Application::instance()->quit(); }, true, "Ctrl+Q"),
     };
     GlobalMenu::Entry edit;
     edit.label = tr("Edit");
     edit.children = {
-        item(tr("Save changes"), [this] { m_view->save(); }, m_view->canSave()),
+        item(tr("Save changes"), [this] { m_view->save(); }, m_view->canSave(), "Ctrl+S"),
         item(tr("Discard edits"), [this] { m_view->discardEdits(); }, m_view->canDiscard()),
         item(tr("Roll back last save"), [this] { m_view->rollback(); }, m_view->canRollback()),
     };
     GlobalMenu::Entry help;
     help.label = tr("Help");
-    help.children = {item(tr("About Registry"), [this] { showAbout(); })};
+    help.children = {item(tr("About Registry"), [this] { showAbout(); }, true, "F1")};
     return {std::move(file), std::move(edit), std::move(help)};
 }
 
@@ -783,17 +797,17 @@ void RegistryWindow::showMenu(View* anchor)
 {
     m_localMenu = std::make_unique<Menu>();
     auto* file = m_localMenu->addSubmenu(tr("File"));
-    file->addItem(tr("Refresh"), [this] { m_view->refreshFiles(); });
-    file->addItem(tr("Quit"), [] { Application::instance()->quit(); });
+    file->addItem(tr("Refresh"), [this] { m_view->refreshFiles(); }, "Ctrl+R");
+    file->addItem(tr("Quit"), [] { Application::instance()->quit(); }, "Ctrl+Q");
     auto* edit = m_localMenu->addSubmenu(tr("Edit"));
-    const size_t saveIndex = edit->addItem(tr("Save changes"), [this] { m_view->save(); });
+    const size_t saveIndex = edit->addItem(tr("Save changes"), [this] { m_view->save(); }, "Ctrl+S");
     edit->setItemEnabled(saveIndex, m_view->canSave());
     const size_t discardIndex = edit->addItem(tr("Discard edits"), [this] { m_view->discardEdits(); });
     edit->setItemEnabled(discardIndex, m_view->canDiscard());
     const size_t rollbackIndex = edit->addItem(tr("Roll back last save"), [this] { m_view->rollback(); });
     edit->setItemEnabled(rollbackIndex, m_view->canRollback());
     auto* help = m_localMenu->addSubmenu(tr("Help"));
-    help->addItem(tr("About Registry"), [this] { showAbout(); });
+    help->addItem(tr("About Registry"), [this] { showAbout(); }, "F1");
     m_localMenu->popupFor(anchor);
 }
 
