@@ -17,6 +17,7 @@ endif()
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
 
 add_subdirectory(common)
+add_subdirectory(policy)
 add_subdirectory(appruntime)
 add_subdirectory(locales)
 add_subdirectory(privacy)
@@ -26,7 +27,9 @@ add_subdirectory(polkit-agent)
 add_subdirectory(lingmo-services)
 add_subdirectory(registry)
 
-lingmo_add_translations(lingmo-core SOURCES lingmo-services session polkit-agent registry/ui
-                          DESKTOP_FILES session/lingmo-wayland.desktop registry/lingmo-registry.desktop)
+lingmo_add_translations(lingmo-core SOURCES lingmo-services session polkit-agent registry/ui policy/ui
+                          DESKTOP_FILES session/lingmo-wayland.desktop registry/lingmo-registry.desktop
+                                        policy/lingmo-policy-ui.desktop)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-wayland.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/wayland-sessions/)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-registry.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-registry.desktop DESTINATION /system/utils)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-policy-ui.desktop DESTINATION /vendor/share/applications)
