@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lingmo-core\n"
 "Report-Msgid-Bugs-To: https://github.com/LingmoOS\n"
-"POT-Creation-Date: 2026-12-16 02:08+0800\n"
+"POT-Creation-Date: 2026-12-20 04:42+0800\n"
 "PO-Revision-Date: 2026-10-29 12:10+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -347,6 +347,198 @@ msgstr "密码"
 msgid "Authenticate"
 msgstr "验证身份"
 
+#: registry/ui/registrywindow.cpp registry/lingmo-registry.desktop
+msgid "Registry"
+msgstr "注册表"
+
+#: registry/ui/registrywindow.cpp
+msgid "Menu"
+msgstr "菜单"
+
+#: registry/ui/registrywindow.cpp
+msgid "Configuration files"
+msgstr "配置文件"
+
+#: registry/ui/registrywindow.cpp
+msgid "Filter paths under /etc"
+msgstr "筛选 /etc 中的文件路径"
+
+#: registry/ui/registrywindow.cpp
+msgid "Refresh"
+msgstr "刷新"
+
+#: registry/ui/registrywindow.cpp
+msgid "Selected file"
+msgstr "已选文件"
+
+#: registry/ui/registrywindow.cpp
+msgid "Select a file to inspect or edit its original contents."
+msgstr "选择一个文件以查看或编辑其原始内容。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Discard edits"
+msgstr "丢弃修改"
+
+#: registry/ui/registrywindow.cpp
+msgid "Roll back last save"
+msgstr "回滚上次保存"
+
+#: registry/ui/registrywindow.cpp
+msgid "Save changes"
+msgstr "保存更改"
+
+#: registry/ui/registrywindow.cpp
+msgid "Listing, reading, saving and rolling back require administrator authorization. Text files are edited as-is; binary files use a hexadecimal view."
+msgstr "列出、读取、保存和回滚都需要管理员授权。文本文件按原始内容编辑；二进制文件使用十六进制视图。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Open Registry in a Lingmo system session to connect to the service."
+msgstr "请在 Lingmo 系统会话中打开 Registry，以连接到服务。"
+
+#: registry/ui/registrywindow.cpp
+msgid "The system D-Bus is unavailable."
+msgstr "系统 D-Bus 不可用。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Loading configuration files…"
+msgstr "正在加载配置文件…"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned an invalid file list."
+msgstr "Registry 服务返回了无效的文件列表。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not load /etc files: "
+msgstr "无法加载 /etc 文件："
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Loaded {count} configuration files."
+msgstr "已加载 {count} 个配置文件。"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service restarted; the previous operation result is unknown. Reopen the file to verify its contents."
+msgstr "Registry 服务已重启，上一次操作的结果未知。请重新打开文件核对内容。"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service disconnected; the previous operation result is unknown. Reopen the file to verify its contents."
+msgstr "Registry 服务已断开，上一次操作的结果未知。请重新打开文件核对内容。"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service is unavailable."
+msgstr "Registry 服务不可用。"
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "{count} matching files"
+msgstr "{count} 个匹配文件"
+
+#: registry/ui/registrywindow.cpp
+msgid "Connect to the Registry service to browse /etc."
+msgstr "连接到 Registry 服务以浏览 /etc。"
+
+#: registry/ui/registrywindow.cpp
+msgid "No files match this filter."
+msgstr "没有文件符合此筛选条件。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Save or discard your unsaved edits before selecting another file."
+msgstr "选择其他文件前，请先保存或丢弃未保存的修改。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Reading /etc/"
+msgstr "正在读取 /etc/"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned invalid file data."
+msgstr "Registry 服务返回了无效的文件数据。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not read /etc/"
+msgstr "无法读取 /etc/"
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Resolved target: {path}"
+msgstr "解析后的目标：{path}"
+
+#: registry/ui/registrywindow.cpp
+msgid "Hexadecimal bytes — whitespace is ignored."
+msgstr "十六进制字节 — 空白字符将被忽略。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Text (UTF-8) — contents are not format-transformed."
+msgstr "文本 (UTF-8) — 内容不会进行格式转换。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Loaded /etc/"
+msgstr "已加载 /etc/"
+
+#: registry/ui/registrywindow.cpp
+msgid "Enter complete hexadecimal byte pairs; spaces and line breaks are optional."
+msgstr "请输入完整的十六进制字节对；可以使用空格或换行分隔。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Unsaved edits discarded."
+msgstr "已丢弃未保存的修改。"
+
+#: registry/ui/registrywindow.cpp
+msgid "The hexadecimal content is incomplete or invalid."
+msgstr "十六进制内容不完整或无效。"
+
+#: registry/ui/registrywindow.cpp
+msgid "There are no content changes to save."
+msgstr "没有内容变更可保存。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Requesting administrator authorization…"
+msgstr "正在请求管理员授权…"
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned no transaction ID."
+msgstr "Registry 服务未返回事务 ID。"
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not save /etc/"
+msgstr "无法保存 /etc/"
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Saved /etc/{path}. Rollback ID: {id}"
+msgstr "已保存 /etc/{path}。回滚 ID：{id}"
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not roll back /etc/"
+msgstr "无法回滚 /etc/"
+
+#: registry/ui/registrywindow.cpp
+msgid "Rolled back /etc/"
+msgstr "已回滚 /etc/"
+
+#: registry/ui/registrywindow.cpp
+msgid "Browse and edit system configuration files."
+msgstr "浏览和编辑系统配置文件。"
+
+#: registry/ui/registrywindow.cpp
+msgid "File"
+msgstr "文件"
+
+#: registry/ui/registrywindow.cpp
+msgid "Quit"
+msgstr "退出"
+
+#: registry/ui/registrywindow.cpp
+msgid "Edit"
+msgstr "编辑"
+
+#: registry/ui/registrywindow.cpp
+msgid "Help"
+msgstr "帮助"
+
+#: registry/ui/registrywindow.cpp
+msgid "About Registry"
+msgstr "关于注册表"
+
 #: session/processmanager.cpp
 msgid "Log out cancelled"
 msgstr "已取消注销"
@@ -388,3 +580,15 @@ msgstr "Lingmo Aurora (Wayland)"
 #: session/lingmo-wayland.desktop
 msgid "Lingmo desktop on Aurora"
 msgstr "基于 Aurora 的 Lingmo 桌面"
+
+#: registry/lingmo-registry.desktop
+msgid "System Configuration"
+msgstr "系统配置"
+
+#: registry/lingmo-registry.desktop
+msgid "Browse and edit system configuration files"
+msgstr "浏览和编辑系统配置文件"
+
+#: registry/lingmo-registry.desktop
+msgid "registry;configuration;config files;/etc;system files;"
+msgstr "注册表;配置;配置文件;/etc;系统文件;"

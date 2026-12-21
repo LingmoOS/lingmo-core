@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lingmo-core\n"
 "Report-Msgid-Bugs-To: https://github.com/LingmoOS\n"
-"POT-Creation-Date: 2026-12-16 02:08+0800\n"
+"POT-Creation-Date: 2026-12-20 04:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -347,6 +347,198 @@ msgstr ""
 msgid "Authenticate"
 msgstr ""
 
+#: registry/ui/registrywindow.cpp registry/lingmo-registry.desktop
+msgid "Registry"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Menu"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Configuration files"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Filter paths under /etc"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Refresh"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Selected file"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Select a file to inspect or edit its original contents."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Discard edits"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Roll back last save"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Save changes"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Listing, reading, saving and rolling back require administrator authorization. Text files are edited as-is; binary files use a hexadecimal view."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Open Registry in a Lingmo system session to connect to the service."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The system D-Bus is unavailable."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Loading configuration files…"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned an invalid file list."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not load /etc files: "
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Loaded {count} configuration files."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service restarted; the previous operation result is unknown. Reopen the file to verify its contents."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service disconnected; the previous operation result is unknown. Reopen the file to verify its contents."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service is unavailable."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "{count} matching files"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Connect to the Registry service to browse /etc."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "No files match this filter."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Save or discard your unsaved edits before selecting another file."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Reading /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned invalid file data."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not read /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Resolved target: {path}"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Hexadecimal bytes — whitespace is ignored."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Text (UTF-8) — contents are not format-transformed."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Loaded /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Enter complete hexadecimal byte pairs; spaces and line breaks are optional."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Unsaved edits discarded."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The hexadecimal content is incomplete or invalid."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "There are no content changes to save."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Requesting administrator authorization…"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "The Registry service returned no transaction ID."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not save /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+#, python-brace-format
+msgid "Saved /etc/{path}. Rollback ID: {id}"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Could not roll back /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Rolled back /etc/"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Browse and edit system configuration files."
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "File"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Quit"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Edit"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "Help"
+msgstr ""
+
+#: registry/ui/registrywindow.cpp
+msgid "About Registry"
+msgstr ""
+
 #: session/processmanager.cpp
 msgid "Log out cancelled"
 msgstr ""
@@ -387,4 +579,16 @@ msgstr ""
 
 #: session/lingmo-wayland.desktop
 msgid "Lingmo desktop on Aurora"
+msgstr ""
+
+#: registry/lingmo-registry.desktop
+msgid "System Configuration"
+msgstr ""
+
+#: registry/lingmo-registry.desktop
+msgid "Browse and edit system configuration files"
+msgstr ""
+
+#: registry/lingmo-registry.desktop
+msgid "registry;configuration;config files;/etc;system files;"
 msgstr ""

@@ -9,6 +9,24 @@ Fontconfig, Wayland development libraries and wayland-protocols (>= 1.39).
 The screen recorder also needs FFmpeg, libva, libdrm, GBM and PipeWire; the
 tests need GoogleTest.
 
+The registry tools are built from `registry/`. `/system/bin/lingmo-registryd`
+exports `org.lingmo.Registry` on the system D-Bus. The standalone
+`/system/bin/lingmo-registry-ui` application is available from the desktop
+application launcher, while `/system/bin/lingmo-registry` provides `list`,
+`show`, `edit`, `replace` and `rollback` commands. Listing, reading and
+modifying configuration files require PolicyKit authorization. File snapshots
+for conflict detection and rollback are kept under `/var/lib/lingmo-registry`;
+the most recent 32 transactions are retained and a successful rollback removes
+its snapshot.
+
+The CLI accepts paths relative to `/etc`; `edit` uses `VISUAL`, then `EDITOR`,
+then `vi`. `replace` accepts a file path or `-` to read replacement bytes from
+standard input.
+
+To build its focused tests, configure Core with `-DBUILD_TESTING=ON` and run
+`ctest --output-on-failure -R 'lingmo-registry|translations'` in the build
+tree.
+
 ## Build
 
 ```shell
