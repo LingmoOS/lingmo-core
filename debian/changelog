@@ -1,3 +1,17 @@
+lingmo-core (5.2.3+lingmo5u1) unstable; urgency=medium
+
+  * Session: show a Windows-style blue crash screen full of error details
+    while the compositor is restarted after an unexpected exit. The session
+    runs lingmo-crash-screen with the compositor's crash report, holds it
+    for five seconds so the stop code and error can be read, and stops it
+    before starting the compositor so the DRM master is released.
+  * Session: pass the real exit code or fatal signal and crash flag from
+    CompositorProcess, so crash and startup-failure screens show the right
+    stop code and signal description.
+  * Add a lifecycle test covering fatal-signal propagation.
+
+ -- Lingmo OS Team <team@lingmo.org>  Thu, 24 Dec 2026 03:30:00 +0800
+
 lingmo-core (5.2.2+lingmo5u1) unstable; urgency=medium
 
   * Session: restart the compositor instead of ending the session when it
