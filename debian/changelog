@@ -1,3 +1,17 @@
+lingmo-core (5.2.1+lingmo5u1) unstable; urgency=medium
+
+  * Fix input in XWayland applications such as WPS. The session used to
+    unset QT_IM_MODULE for every application, relying on the compositor's
+    text-input protocols, which XWayland clients never see. It now exports
+    QT_IM_MODULE=fcitx and QT_IM_MODULES="wayland;fcitx" so Qt 5 apps and
+    XWayland fallbacks load fcitx5's input context while native Wayland
+    Qt 6 keeps the text-input protocol, and sets XMODIFIERS=@im=fcitx for
+    XIM clients. Existing login settings win, and QT_IM_MODULE is kept in
+    the D-Bus/systemd activation environment so launched applications
+    inherit it.
+
+ -- Lingmo OS Team <team@lingmo.org>  Thu, 24 Dec 2026 02:45:00 +0800
+
 lingmo-core (5.2.0+lingmo5u1) unstable; urgency=medium
 
   * Add the initial group policy implementation: GPO store, definition and

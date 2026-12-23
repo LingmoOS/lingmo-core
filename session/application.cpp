@@ -58,8 +58,10 @@ static bool isSessionVariable(const QString &name)
 
 static bool isInputMethodModuleVariable(const QString &name)
 {
-    return name == QLatin1String("GTK_IM_MODULE")
-        || name == QLatin1String("QT_IM_MODULE");
+    // GTK keeps the compositor's text-input protocol. QT_IM_MODULE is read
+    // from the user's environment.d so a chosen Qt input module still wins
+    // over the session's fcitx default.
+    return name == QLatin1String("GTK_IM_MODULE");
 }
 
 static bool isEmptyVariable(const char *name)
@@ -236,11 +238,23 @@ void SessionApplication::initEnvironments()
     // Reduce QML repaint latency on Wayland.
     setenv("QT_QPA_UPDATE_IDLE_TIME", "10", 1);
 
-    // im-config's /etc/profile.d script exports these for Wayland sessions;
-    // they would bypass the compositor's text-input protocols.
-    // XMODIFIERS stays for Xwayland clients.
+    // Native Wayland GTK clients use the compositor's text-input protocol, so
+    // GTK_IM_MODULE stays unset. Qt clients that fall back to XWayland (Qt 5
+    // applications such as WPS, and any application whose Qt has no Wayland
+    // plugin) never see those protocols, though: they need fcitx5's Qt
+    // platform input context through QT_IM_MODULE, as do XIM clients through
+    // XMODIFIERS. Native Wayland Qt 6 keeps its own text-input context when
+    // the compositor offers one. Only fill them in when the login
+    // environment has not chosen something else.
     unsetenv("GTK_IM_MODULE");
-    unsetenv("QT_IM_MODULE");
+    if (isEmptyVariable("QT_IM_MODULE"))
+        setenv("QT_IM_MODULE", "fcitx", 1);
+    // Qt 6.7+ reads this ordered list instead: native Wayland uses the
+    // text-input protocol, and anything on XWayland falls back to fcitx.
+    if (isEmptyVariable("QT_IM_MODULES"))
+        setenv("QT_IM_MODULES", "wayland;fcitx", 1);
+    if (isEmptyVariable("XMODIFIERS"))
+        setenv("XMODIFIERS", "@im=fcitx", 1);
 }
 
 void SessionApplication::initLanguage()
@@ -265,8 +279,10 @@ bool SessionApplication::syncDBusEnvironment()
     const QString systemctl = QString::fromStdString(
         base::paths::findExecutable("systemctl"));
     if (!systemctl.isEmpty())
+        // QT_IM_MODULE is a session default for XWayland clients now, so it
+        // stays in the activation environment; GTK_IM_MODULE is still cleared.
         runSync(systemctl, {"--user", "unset-environment",
-                            "GTK_IM_MODULE", "QT_IM_MODULE", "LC_ALL"});
+                            "GTK_IM_MODULE", "LC_ALL"});
 
     return exitCode == 0;
 }
