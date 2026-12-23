@@ -9,6 +9,7 @@
 #include "base/locale.h"
 #include "base/paths.h"
 #include "base/process.h"
+#include "base/settings.h"
 #include "base/session_language.h"
 #include "base/strings.h"
 #include "common/environment.h"
@@ -255,6 +256,30 @@ void SessionApplication::initEnvironments()
         setenv("QT_IM_MODULES", "wayland;fcitx", 1);
     if (isEmptyVariable("XMODIFIERS"))
         setenv("XMODIFIERS", "@im=fcitx", 1);
+
+    // The compositor reads the cursor theme and size from the appearance
+    // settings; clients that rasterise their own cursor (XWayland/X11
+    // applications and toolkits that do not use cursor-shape) only see
+    // XCURSOR_THEME and XCURSOR_SIZE. Without them libXcursor falls back to
+    // its 24px default, so the pointer shrinks in those windows whenever the
+    // session's cursor is larger or scaled. Only fill in unset values: the
+    // login environment and environment.d keep precedence.
+    {
+        const std::string path = base::paths::configHome() + "/lingmo/services.conf";
+        const base::Settings settings(path);
+        if (isEmptyVariable("XCURSOR_THEME")) {
+            const QString theme = QString::fromStdString(
+                    settings.stringValue("Appearance/CursorTheme", "default"));
+            if (!theme.isEmpty() && !theme.contains(QLatin1Char('/'))
+                && !theme.contains(QLatin1Char('\\')))
+                setenv("XCURSOR_THEME", theme.toLocal8Bit().constData(), 1);
+        }
+        if (isEmptyVariable("XCURSOR_SIZE")) {
+            const int64_t size = settings.intValue("Appearance/CursorSize", 24);
+            if (size >= 16 && size <= 64)
+                setenv("XCURSOR_SIZE", std::to_string(size).c_str(), 1);
+        }
+    }
 }
 
 void SessionApplication::initLanguage()

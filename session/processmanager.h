@@ -60,6 +60,9 @@ private:
                               const QString &applicationId);
     void startAfterCompositorReady();
     void publishXwaylandEnvironment(bool startDesktop);
+    void startCompositor();
+    void restartCompositor();
+    void stopForCompositorRestart();
     void startShell();
     void onShellFinished(int code, bool crashed);
 
@@ -67,11 +70,13 @@ private:
     void startCoreProcess(const QString &program,
                            const QStringList &arguments = {});
     void stopRestarts();
+    void stopDesktopRestarts();
     void stopShellAndDaemons();
     void stopProcesses(std::map<QString, std::unique_ptr<Lingmo::Base::Process>> &processes);
 
 private:
     std::unique_ptr<XwaylandEnvironment> m_xwaylandEnvironment;
+    std::unique_ptr<RestartPolicy> m_compositorRestart;
     std::unique_ptr<CompositorProcess> m_compositorProcess;
     std::unique_ptr<ShellConnection> m_shellConnection;
     std::unique_ptr<ShellProcess> m_shellProcess;

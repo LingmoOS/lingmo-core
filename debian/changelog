@@ -1,3 +1,19 @@
+lingmo-core (5.2.2+lingmo5u1) unstable; urgency=medium
+
+  * Session: restart the compositor instead of ending the session when it
+    exits unexpectedly. The shell and daemons bound to the dead Wayland
+    socket are stopped first, the stale socket and XWayland readiness file
+    are cleared, and a bounded RestartPolicy (the same rule the shell uses)
+    retries the compositor; only repeated failures or an explicit logout end
+    the session and return to the display manager.
+  * Session: export XCURSOR_THEME and XCURSOR_SIZE from the appearance
+    settings (Appearance/CursorTheme, Appearance/CursorSize) so XWayland and
+    toolkits that rasterise their own cursor use the same theme and size as
+    the compositor instead of libXcursor's 24px default, which made the
+    pointer suddenly smaller in some application windows.
+
+ -- Lingmo OS Team <team@lingmo.org>  Thu, 24 Dec 2026 03:00:00 +0800
+
 lingmo-core (5.2.1+lingmo5u1) unstable; urgency=medium
 
   * Fix input in XWayland applications such as WPS. The session used to

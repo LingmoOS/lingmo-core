@@ -99,7 +99,9 @@ static QStringList splitCommand(const QString &command)
 }
 
 SessionProcessManager::SessionProcessManager()
-    : m_compositorProcess(std::make_unique<CompositorProcess>())
+    : m_compositorRestart(std::make_unique<RestartPolicy>(
+          QStringLiteral("lingmo-aurora"), [this] { restartCompositor(); }))
+    , m_compositorProcess(std::make_unique<CompositorProcess>())
     , m_shellConnection(std::make_unique<ShellConnection>())
     , m_shellProcess(std::make_unique<ShellProcess>())
     , m_shellRestart(std::make_unique<RestartPolicy>(
@@ -146,17 +148,88 @@ void SessionProcessManager::start()
     };
     m_compositorProcess->onFailed = [this](const QString &reason) {
         LM_CRITICAL(sessionLog()) << reason;
-        stopShellAndDaemons();
-        base::EventLoop::current()->quit(1);
+        stopForCompositorRestart();
+        m_compositorRestart->exited(1, true);
+        if (m_compositorRestart->hasGivenUp()) {
+            stopShellAndDaemons();
+            base::EventLoop::current()->quit(1);
+        }
     };
-    // A compositor that dies takes the graphical session with it.
+    // The compositor is the session's drawing surface, not its owner: one that
+    // dies is restarted, so a crashed or hung application that took the
+    // compositor with it does not log the user out. Repeated failures within
+    // the restart budget still end the session, as before.
     m_compositorProcess->onExited = [this](int code) {
-        stopShellAndDaemons();
-        base::EventLoop::current()->quit(code);
+        if (m_loggingOut)
+            return;
+        LM_WARNING(sessionLog()) << "Compositor exited unexpectedly with code" << code
+                                 << "- restarting the desktop";
+        stopForCompositorRestart();
+        m_compositorRestart->exited(code, true);
+        if (m_compositorRestart->hasGivenUp()) {
+            stopShellAndDaemons();
+            base::EventLoop::current()->quit(code != 0 ? code : 1);
+        }
     };
+    startCompositor();
+}
+
+void SessionProcessManager::startCompositor()
+{
+    if (m_loggingOut)
+        return;
+    m_compositorRestart->started();
     m_compositorProcess->start(kAurora, m_waylandSocket,
                                m_controlSocket, 15000,
                                m_xwaylandEnvironment->readinessFile());
+}
+
+void SessionProcessManager::stopDesktopRestarts()
+{
+    m_shellRestart->stop();
+    for (auto &[program, restart] : m_restartPolicies)
+        restart->stop();
+}
+
+void SessionProcessManager::stopForCompositorRestart()
+{
+    // Everything the dead compositor served is gone with its Wayland socket:
+    // stop the shell and daemons bound to it and rebuild their managers for
+    // the next start instead of letting their restart timers fire against a
+    // control socket nobody listens on.
+    stopDesktopRestarts();
+    m_autostartTimer.stop();
+    m_shellProcess->stop();
+    stopProcesses(m_coreProcesses);
+    m_coreProcesses.clear();
+    m_restartPolicies.clear();
+    m_shellRestart = std::make_unique<RestartPolicy>(
+            QStringLiteral("lingmo-filemanager"), [this] { startShell(); });
+    m_shellConnection = std::make_unique<ShellConnection>();
+    m_servicesWatch = {};
+    m_publishers.clear();
+    m_compositorReady = false;
+    m_desktopStarted = false;
+    m_xwaylandEnvironment->reset();
+    unsetenv("DISPLAY");
+    unsetenv("XAUTHORITY");
+}
+
+void SessionProcessManager::restartCompositor()
+{
+    if (m_loggingOut)
+        return;
+    // A crashed compositor leaves its socket file behind; the next one cannot
+    // bind the same name while it is there. The readiness file of the old
+    // XWayland would otherwise be taken for the new session's.
+    const QString runtimeDir = environmentValue("XDG_RUNTIME_DIR", "/tmp");
+    const QString socketPath = runtimeDir + QLatin1Char('/') + m_waylandSocket;
+    ::unlink(socketPath.toLocal8Bit().constData());
+    ::unlink((socketPath + QStringLiteral(".lock")).toLocal8Bit().constData());
+    const QString readiness = m_xwaylandEnvironment->readinessFile();
+    if (!readiness.isEmpty())
+        ::unlink(readiness.toLocal8Bit().constData());
+    startCompositor();
 }
 
 void SessionProcessManager::publishXwaylandEnvironment(bool startDesktop)
@@ -476,9 +549,8 @@ void SessionProcessManager::startCoreProcess(const QString &program,
 
 void SessionProcessManager::stopRestarts()
 {
-    m_shellRestart->stop();
-    for (auto &[program, restart] : m_restartPolicies)
-        restart->stop();
+    m_compositorRestart->stop();
+    stopDesktopRestarts();
 }
 
 void SessionProcessManager::loadAutoStartProcess()
